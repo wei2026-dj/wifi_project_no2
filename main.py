@@ -3,6 +3,7 @@ import os
 import time
 import logging
 import schedule
+from config import CSV_PATH
 from datetime import datetime
 
 from config import COLLECTION_INTERVAL_MINUTES, LOG_LEVEL, LOG_FILE
@@ -12,7 +13,7 @@ from reporter import generate_all_reports
 
 # ---------- 1. 配置日志（同时输出到控制台和文件） ----------
 logging.basicConfig(
-    level=getattr(logging, LOG_LEVEL.upper()),
+    level=getattr(logging, LOG_LEVEL.upper()),#logging是对象，getattr是使用字符串获取属性（让字符串变成属性），LOG_LEVEL.upper()是属性
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
         logging.FileHandler(LOG_FILE, encoding='utf-8'),
@@ -24,7 +25,7 @@ logger = logging.getLogger(__name__)
 # ---------- 2. 全局采集器（只需初始化一次） ----------
 # 请确保 probe_5ap_800data.csv 和 main.py 在同一目录
 try:
-    collector = CsvReplayCollector('probe_5ap_800data.csv', chunk_size=200)
+    collector = CsvReplayCollector(CSV_PATH, chunk_size=200)
 except Exception as e:
     logger.critical(f"初始化采集器失败，程序退出：{e}")
     exit(1)

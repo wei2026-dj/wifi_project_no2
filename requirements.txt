@@ -1,0 +1,4 @@
+pandas
+streamlit>=1.37      # st.fragment(run_every=) 需要 1.37+
+matplotlib           # 若保留 reporter.py 的 png 导出
+schedule             # 若保留 main.py

@@ -37,3 +37,6 @@ CHUNK_SIZE = 200                  # 模拟采集时，每次从CSV读取多少�
 # ---------- 日志配置 ----------
 LOG_LEVEL = 'INFO'                # DEBUG, INFO, WARNING, ERROR
 LOG_FILE = 'system.log'           # 日志文件名
+# ========== Streamlit 相关 ==========
+STREAMLIT_REFRESH_SECONDS = 300   # 页面自动刷新间隔（秒），默认 5 分钟
+CSV_PATH = 'probe_5ap_800data.csv'  # 供 app.py / main.py 统一引用
